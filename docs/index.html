@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer_v4.0 | Production_Root</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@300;400;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Open Sans', 'sans-serif'], 
+                        heading: ['Montserrat', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    },
+                    colors: { panel: "#09090b", border: "#1f1f22", accent: "#ffffff" }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { font-size: 11px; color-scheme: dark; scroll-behavior: smooth; }
+        body { background: #050507; color: #fafafa; letter-spacing: -0.01em; overflow-x: hidden; font-family: 'Open Sans', sans-serif; }
+        .container-tight { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* CRT Overlay */
+        .overlay-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.01));
+            z-index: 9999; background-size: 100% 2px, 2px 100%; pointer-events: none; opacity: 0.3;
+        }
+
+        /* Swiper / UI Components */
+        .swiper-pagination-bullet { background: #27272a !important; opacity: 1; height: 2px; width: 15px; border-radius: 0; transition: all 0.3s; }
+        .swiper-pagination-bullet-active { background: #fff !important; width: 30px; }
+        .nav-btn { color: #3f3f46; transition: color 0.3s; cursor: pointer; font-size: 1.2rem; }
+        .nav-btn:hover { color: #fff; }
+
+        .project-card { 
+            background: #09090b; border: 1px solid #18181b; 
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%; display: flex; flex-direction: column;
+        }
+        .project-card:hover { border-color: #3f3f46; transform: translateY(-4px); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
+        
+        .filter-btn { position: relative; padding-bottom: 2px; color: #52525b; font-weight: 800; cursor: pointer; }
+        .filter-btn.active { color: #fff; }
+        .filter-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: #fff; }
+
+        .reveal { opacity: 0; transform: translateY(15px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .grid-visualizer {
+            background-image: linear-gradient(#0c0c0e 1px, transparent 1px), linear-gradient(90deg, #0c0c0e 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .sparkline { width: 80px; height: 25px; filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.3)); }
+        
+        /* Category Underline Animation */
+        .cat-parent button { transition: all 0.3s ease; }
+    </style>
+</head>
+
+<body class="antialiased grid-visualizer min-h-screen">
+    <div class="overlay-grain"></div>
+
+    <nav class="fixed top-0 z-[100] w-full border-b border-white/5 bg-black/90 backdrop-blur-sm">
+        <div class="container-tight h-14 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-6 h-6 bg-white flex items-center justify-center rotate-45 group transition-transform hover:rotate-[225deg]">
+                    <i class="fas fa-satellite text-black text-[9px] -rotate-45"></i>
+                </div>
+                <span class="font-heading font-extrabold tracking-[0.4em] text-[10px] uppercase text-white">ENGINEER_CORE_V4</span>
+            </div>
+            
+            <div class="flex items-center space-x-8 text-[8px] font-bold uppercase tracking-widest text-zinc-500">
+                <a href="#about" class="hover:text-white transition-all">About</a>
+                <a href="#projects" class="hover:text-white transition-all">Registry</a>
+                <a href="mailto:contact@domain.com" class="bg-white text-black px-4 py-2 font-black hover:bg-zinc-200 transition-all flex items-center">
+                    <span>INITIATE_CONTACT</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 border-b border-zinc-900">
+        
+        <div class="container-tight">
+            <div class="reveal inline-flex items-center space-x-3 mb-6">
+                <span class="w-8 h-px bg-emerald-500"></span>
+                <span class="text-[8px] font-mono text-emerald-500 uppercase tracking-widest">System Status: Online</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold tracking-tighter mb-8 text-white leading-[0.85] reveal">
+                DATA-DRIVEN <br/><span class="text-zinc-800">ENGINEERING.</span>
+            </h1>
+            <p class="text-zinc-500 font-sans text-[12px] max-w-xl leading-relaxed reveal">
+                Strategic software development focusing on scalable fullstack architectures, neural network integration, and high-fidelity interface design.
+            </p>
+        </div>
+    </header>
+    <section>
+        Scrool text and bttomw arrow animation 
+        <div class="absolute bottom-8 left-8 flex items-center gap-3 opacity-40 reveal delay-300">
+            <div class="w-[1px] h-8 bg-gradient-to-b from-emerald-accent to-transparent"></div>
+            <span class="font-display text-micro tracking-widest uppercase rotate-180" style="writing-mode: vertical-rl;">Scroll</span>
+        </div>
+    
+    </section>
+<br>
+
+    <section id="about" class="py-20 border-b border-zinc-900 reveal">
+        <div class="container-tight">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4 feature-card p-8 border-emerald-900/20 bg-emerald-950/5">
+                    <h3 class="text-[10px] font-heading font-black text-white uppercase tracking-widest mb-6">About_Identity</h3>
+                    <p class="text-[12px] leading-relaxed text-zinc-400 mb-6 font-light">
+                        Junior Engineer with a Principal Strategist mindset. Every line of code is evaluated for its tactical advantage and long-term sustainability.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center border-b border-zinc-900 pb-2">
+                            <span class="text-[8px] text-zinc-600 uppercase">Uptime</span>
+                            <span class="text-white font-mono text-[9px]">99.98%</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-zinc-900 pb-2">
+                            <span class="text-[8px] text-zinc-600 uppercase">Latency</span>
+                            <span class="text-emerald-500 font-mono text-[9px]">14ms</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-6 border border-zinc-900 flex flex-col justify-between">
+                        <i class="fas fa-code text-zinc-800 text-xl mb-4"></i>
+                        <span class="text-zinc-300 font-bold uppercase text-[9px]">TypeScript</span>
+                    </div>
+                    <div class="p-6 border border-zinc-900 flex flex-col justify-between">
+                        <i class="fab fa-python text-zinc-800 text-xl mb-4"></i>
+                        <span class="text-zinc-300 font-bold uppercase text-[9px]">Python</span>
+                    </div>
+                    <div class="p-6 border border-zinc-900 flex flex-col justify-between">
+                        <i class="fas fa-database text-zinc-800 text-xl mb-4"></i>
+                        <span class="text-zinc-300 font-bold uppercase text-[9px]">SQL/NoSQL</span>
+                    </div>
+                    <div class="p-6 border border-zinc-900 flex flex-col justify-between">
+                        <i class="fab fa-docker text-zinc-800 text-xl mb-4"></i>
+                        <span class="text-zinc-300 font-bold uppercase text-[9px]">DevOps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="projects" class="container-tight py-24">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-12 reveal">
+            <div>
+                <h2 class="text-3xl font-heading font-extrabold text-white tracking-tighter uppercase mb-4">Registry</h2>
+                <div class="flex space-x-8 text-[10px] uppercase tracking-widest cat-parent">
+                    <button class="filter-btn active" onclick="filterProjects('fullstack', this)">Fullstack</button>
+                    <button class="filter-btn" onclick="filterProjects('ml-ai', this)">ML/AI</button>
+                    <button class="filter-btn" onclick="filterProjects('design', this)">Design</button>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 mt-8 md:mt-0">
+                <div class="swiper-prev nav-btn"><i class="fas fa-angle-left"></i></div>
+                <div class="swiper-pagination !static !w-auto"></div>
+                <div class="swiper-next nav-btn"><i class="fas fa-angle-right"></i></div>
+            </div>
+        </div>
+
+        <div class="swiper projectSwiper reveal h-[450px]">
+            <div class="swiper-wrapper" id="project-wrapper">
+                </div>
+        </div>
+    </main>
+
+<section>
+    Grid background. with icons of various tech scartter unevnley in background, in horzntianal and vertcual combos. low brightness 
+    
+    <div>Speacksitm card</div>
+    <div>Programming Language card with title and language icons</div>
+    <div>DevOps Card</div>
+    <div> Other tech card</div>
+    
+</section>
+<section>
+    About card fancy
+</section>
+
+
+
+
+
+    <footer class="border-t border-zinc-900 py-20 bg-black">
+        <div class="container-tight flex flex-col md:flex-row justify-between items-center text-[8px] text-zinc-700 font-bold uppercase tracking-[0.5em]">
+            <p>© 2026 SYSTEM_ROOT // ENCRYPTED_ACCESS</p>
+            <div class="flex space-x-8 mt-6 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Github</a>
+                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const projectData = {
+            'fullstack': [
+                { title: 'Nexus_Core Pipeline', desc: 'Distributed event streaming with ultra-low latency.', stack: 'Go / Kafka / Redis', img: 'nexus_image.jpg', metric: [10, 40, 25, 70, 45, 90], kpi: { done: '98%', red: '15%' } },
+                { title: 'Vault_Auth 2.0', desc: 'Enterprise-grade biometric authentication module.', stack: 'Node / React / PG', img: 'vault_image.jpg', metric: [20, 15, 30, 25, 40, 35], kpi: { done: '100%', red: '45%' } },
+                { title: 'SkyNet_Monitor', desc: 'Real-time infrastructure health visualization.', stack: 'Next.js / AWS / TRPC', img: 'skynet_image.jpg', metric: [5, 20, 15, 60, 50, 80], kpi: { done: '85%', red: '08%' } }
+            ],
+            'ml-ai': [
+                { title: 'Cortex Vision', desc: 'Edge computing model for real-time object tracking.', stack: 'Python / PyTorch', img: 'cortex_image.jpg', metric: [30, 60, 40, 80, 70, 95], kpi: { done: '92%', red: '22%' } },
+                { title: 'Sentiment_Root', desc: 'NLP engine for institutional risk assessment.', stack: 'Transformers / FastAPI', img: 'sentiment_image.jpg', metric: [10, 20, 15, 40, 35, 50], kpi: { done: '78%', red: '11%' } }
+            ],
+            'design': [
+                { title: 'Industrial_UI', desc: 'A minimalist design system for high-density dashboards.', stack: 'Figma / CSS / SVG', img: 'industrial_image.jpg', metric: [20, 30, 25, 45, 40, 55], kpi: { done: '100%', red: '00%' } }
+            ]
+        };
+
+        let swiper;
+
+        function initSwiper() {
+            if(swiper) swiper.destroy();
+            swiper = new Swiper(".projectSwiper", {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+                pagination: { el: ".swiper-pagination", clickable: true },
+                navigation: { nextEl: ".swiper-next", prevEl: ".swiper-prev" },
+            });
+        }
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const wrapper = document.getElementById('project-wrapper');
+            wrapper.innerHTML = '';
+
+            projectData[category].forEach((proj, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide';
+                slide.innerHTML = `
+                    <div class="project-card p-6 rounded-sm">
+                        <div class="aspect-video mb-6 overflow-hidden border border-zinc-900 bg-zinc-950 relative group">
+                            <img src="${proj.img}" alt="${proj.title}" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700" onerror="this.src='https://placehold.co/600x400/09090b/27272a?text=${proj.title}'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        </div>
+                        <h3 class="text-[14px] font-heading font-extrabold text-white mb-2 uppercase tracking-tight">${proj.title}</h3>
+                        <p class="text-[11px] text-zinc-500 mb-6 line-clamp-2">${proj.desc}</p>
+                        <p class="text-[11px] text-zinc-500 mb-6 line-clamp-2">${proj.impact}</p>
+                        <div class="text-[8px] font-mono text-zinc-600 uppercase mb-8 tracking-widest">${proj.stack}</div>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-center justify-between mb-4 bg-zinc-950/50 p-3 border border-zinc-900">
+                                <canvas id="spark-${category}-${idx}" class="sparkline"></canvas>
+                                <div class="text-right">
+                                    <div class="text-emerald-500 text-[9px] font-mono font-bold">${proj.kpi.done} DONE</div>
+                                    <div class="text-zinc-600 text-[8px] font-mono">${proj.kpi.red} Reduced Costs.</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <a href="#" class="text-[8px] font-black text-zinc-600 hover:text-white uppercase tracking-widest transition-colors border-b border-transparent hover:border-white">Read Case Study</a>
+                                <a href="#" class="text-[8px] font-black text-black bg-white px-3 py-2 uppercase tracking-widest hover:bg-emerald-500 transition-all">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                wrapper.appendChild(slide);
+                drawSparkline(`spark-${category}-${idx}`, proj.metric);
+            });
+            initSwiper();
+        }
+
+        function drawSparkline(id, data) {
+            setTimeout(() => {
+                const canvas = document.getElementById(id);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                const step = canvas.width / (data.length - 1);
+                data.forEach((val, i) => {
+                    const x = i * step;
+                    const y = canvas.height - (val / 100 * canvas.height);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }, 150);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.onload = () => filterProjects('fullstack', document.querySelector('.filter-btn'));
+    </script>
+</body>
+</html>
